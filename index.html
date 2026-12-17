@@ -4,37 +4,118 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Héctor Olivero's personal page</title>
-    
+
     <style>
+    /* Desplazamiento suave al hacer clic en los enlaces de la barra */
+    html {
+        scroll-behavior: smooth;
+    }
+
     /* Estilos generales para el cuerpo de la página */
     body {
         font-family: Arial, sans-serif;
         color: #333;
         line-height: 1.6;
-        
+
         /* FONDO SIMPLE: Solo color plano */
-        background-color: #f0f0f0;  
+        background-color: #f0f0f0;
         position: static; /* Restaurado a la posición normal */
         margin: 0;
+    }
+
+    /* --- BARRA DE NAVEGACIÓN SUPERIOR --- */
+    .top-nav {
+        position: sticky;   /* queda fija arriba al hacer scroll */
+        top: 0;
+        z-index: 1000;
+        background-color: #003d80;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+
+    .nav-inner {
+        max-width: 900px;   /* mismo ancho que el contenido */
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .nav-brand {
+        color: #ffffff;
+        font-weight: bold;
+        padding: 12px 0;
+        letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .nav-links li {
+        text-align: left;
+    }
+
+    .nav-links a {
+        display: block;
+        color: #ffffff;
+        padding: 12px 10px;
+        font-size: 0.92em;
+        opacity: 0.85;
+        border-bottom: 2px solid transparent;
+        transition: opacity 0.15s, border-color 0.15s;
+    }
+
+    .nav-brand:hover,
+    .nav-links a:hover {
+        opacity: 1;
+        text-decoration: none;
+        border-bottom-color: #ffffff;
+    }
+
+    /* Para que los títulos no queden tapados por la barra al saltar a ellos */
+    h2 {
+        scroll-margin-top: 70px;
+    }
+
+    /* En pantallas pequeñas: nombre arriba, enlaces debajo */
+    @media (max-width: 640px) {
+        .nav-inner {
+            justify-content: center;
+        }
+        .nav-links {
+            justify-content: center;
+        }
+        .nav-links a {
+            padding: 8px 8px;
+        }
+        h2 {
+            scroll-margin-top: 110px;
+        }
     }
 
     /* Contenedor principal para limitar el ancho y centrar el contenido */
     .content-container {
         max-width: 900px;
-        margin: 0 auto;
+        margin: 24px auto;
         padding: 20px;
-        
+
         /* Fondo blanco sólido para la legibilidad */
         background-color: #ffffff; /* Blanco sólido (sustituye rgba con 1.0) */
-        
+
         border-radius: 5px;
         box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        
+
         /* Posicionamiento eliminado o restaurado */
-        position: static;  
-        z-index: auto;  
+        position: static;
+        z-index: auto;
     }
-    
+
     /* El corchete de cierre extra que rompía el CSS ha sido eliminado aquí. */
 
     /* Justificación y alineación del texto */
@@ -44,9 +125,9 @@
 
     /* Estilos para los títulos */
     h1, h2, h3 {
-        color: #0056b3;  
+        color: #0056b3;
     }
-    
+
     /* Estilos para la imagen de perfil */
 
         .profile-image {
@@ -59,15 +140,15 @@
 
             max-width: 200px;
 
-            height: auto;       
+            height: auto;
 
-            
+
 
             /* Recorte rectangular con esquinas suaves */
 
-            border-radius: 10px; 
+            border-radius: 10px;
 
-            
+
 
             /* Atenuación de la foto de perfil */
 
@@ -82,7 +163,7 @@
 
             clear: both;
 
-            margin-bottom: 20px; 
+            margin-bottom: 20px;
 
         }
 
@@ -115,7 +196,7 @@
 
             text-align: center;
 
-            border-top: 1px solid #ccc; 
+            border-top: 1px solid #ccc;
 
             font-size: 0.9em;
 
@@ -123,11 +204,11 @@
 
         }
 
-        
+
 
         .footer-logo {
 
-            height: 50px; 
+            height: 50px;
 
             margin: 0 15px;
 
@@ -137,109 +218,157 @@
 
 </style>
 </head>
-<body>
-    
+<body id="top">
+
+    <nav class="top-nav">
+        <div class="nav-inner">
+            <a href="#top" class="nav-brand">Héctor Olivero Q.</a>
+            <ul class="nav-links">
+                <li><a href="#research">Research</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#students">Students</a></li>
+                <li><a href="#acknowledgements">Acknowledgements</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <div class="content-container">
 
         <h1>Héctor Olivero Q.</h1>
-        
-        <img 
-            src="me.jpeg" 
-            alt="Retrato de Héctor Olivero Q." 
+
+        <img
+            src="me.jpeg"
+            alt="Retrato de Héctor Olivero Q."
             class="profile-image"
         >
-        
-        <p>Currently, I am an associate professor at the <a href="http://ingemat.uv.cl/">Mathematical Engineering Institute</a> 
-            at the <a href="https://ingenieria.uv.cl/">Faculty of Engineering</a> at the <a href="https://www.uv.cl/">Universidad de Valparaíso</a> 
-            and a member of the research center <a href="https://cimfav.uv.cl/es/">CIMFAV-UV</a>. 
-            Previously, from August 2018 to August 2023, I was an assistant professor at the same place. Before that, from September 2017 to July 2018, I held a Postdoctoral Position at INRIA 
-            Sophia Antipolis - Méditerranée, where my host was Denis Talay. From March 2018 to March 2021, 
+
+        <p>Currently, I am an associate professor at the <a href="http://ingemat.uv.cl/">Mathematical Engineering Institute</a>
+            at the <a href="https://ingenieria.uv.cl/">Faculty of Engineering</a> at the <a href="https://www.uv.cl/">Universidad de Valparaíso</a>
+            and a member of the research center <a href="https://cimfav.uv.cl/es/">CIMFAV-UV</a>.
+            Previously, from August 2018 to August 2023, I was an assistant professor at the same place. Before that, from September 2017 to July 2018, I held a Postdoctoral Position at INRIA
+            Sophia Antipolis - Méditerranée, where my host was Denis Talay. From March 2018 to March 2021,
             I developed a FONDECYT Postdoctoral Research Project with the sponsorship of <a href="https://www.mat.uc.cl/personas/perfil/grmoreno">Gregorio Moreno</a>.</p>
-                
-        <p> In 2016, I completed my Ph.D. in Mathematical Modeling at Universidad de Chile under the 
-            supervision of <a href="https://www.cmm.uchile.cl/?cmm_people=joaquin-fontbona"> Joaquin Fontbona</a> . 
-            During my Ph.D. thesis, I also worked with <a href="https://www-sop.inria.fr/members/Mireille.Bossy/"> Mireille Bossy </a>. 
+
+        <p> In 2016, I completed my Ph.D. in Mathematical Modeling at Universidad de Chile under the
+            supervision of <a href="https://www.cmm.uchile.cl/?cmm_people=joaquin-fontbona"> Joaquin Fontbona</a> .
+            During my Ph.D. thesis, I also worked with <a href="https://www-sop.inria.fr/members/Mireille.Bossy/"> Mireille Bossy </a>.
             Before that, in 2011, I completed my Mathematical Engineering degree at Universidad de Chile, also under the supervision of Joaquín Fontbona.
+        </p>
+
+        <p>My research lies in applied probability and modelling. I am mainly interested in building stochastic models
+            and studying their analytical properties, as well as their numerical and statistical aspects, with a view to applications
+            in neuroscience, population genetics, marine ecology, fluid dynamics and reliability.
+            Along the way, I have had the privilege of working with
+            <a href="https://www.researchgate.net/profile/M-Avila-Thieme" target="_blank">M. Isidora Ávila-Thieme</a>,
+            <a href="https://www-sop.inria.fr/members/Mireille.Bossy/" target="_blank">Mireille Bossy</a>,
+            <a href="https://boku.ac.at/en/personen/person/C55549F0B13A76B2" target="_blank">Fernando Cordero</a>,
+            <a href="https://www.cmm.uchile.cl/?cmm_people=joaquin-fontbona" target="_blank">Joaquín Fontbona</a>,
+            <a href="https://www-sop.inria.fr/members/Christophe.Henry/" target="_blank">Christophe Henry</a>,
+            <a href="https://guidolagos.github.io" target="_blank">Guido Lagos</a>,
+            <a href="https://scholar.google.com/citations?user=B0JgDB4AAAAJ&hl=es" target="_blank">Pablo A. Marquet</a>,
+            <a href="https://scholar.google.com/citations?user=oK0tgA4AAAAJ&hl=es" target="_blank">Kerlyns Martínez</a>,
+            <a href="https://www.mat.uc.cl/personas/perfil/grmoreno" target="_blank">Gregorio Moreno</a>,
+            <a href="https://scholar.google.com/citations?user=_qRLuzEAAAAJ&hl=es" target="_blank">Sergio A. Navarrete</a>,
+            <a href="https://rebolledo-tribu.com/" target="_blank">Rolando Rebolledo</a>,
+            <a href="https://www-sop.inria.fr/members/Denis.Talay/moi.html" target="_blank">Denis Talay</a>,
+            <a href="https://scholar.google.com/citations?user=HRR4RR4AAAAJ&hl=es" target="_blank">Mauricio Tejo</a> and
+            <a href="https://sites.google.com/view/academicprofile/página-principal" target="_blank">Leonardo Videla</a>.
+        </p>
+
+        <p>You can also find my work on <a href="https://orcid.org/0000-0003-3589-0130" target="_blank">ORCID</a>
+            and <a href="https://scholar.google.com/citations?user=rwplYzEAAAAJ&hl=es" target="_blank">Google Scholar</a>.
         </p>
 
         <div class="clear-float"></div>
 
-        <h2>Research projects</h2>
+        <h2 id="research">Research projects</h2>
         <p> Currently I am a researcher at the following projects:</p>
         <ol reversed>
-            <li>MathAmSud project Nº240054: <a href="https://project.inria.fr/cha2man/">  <strong>Cha2man: Stochasticity & Chaos in Multiscale Phenomena </strong> </a>  
+            <li>ECOS-Sud project Nº250045: <a href="https://ingemat.uv.cl/es/externo/proyectos-en-curso?view=article&id=479:proyecto-tide-2026&catid=2" target="_blank"><strong>"TIDE: Transport by complex flows: Insights from Data, Experiments to coastal marine modelling"</strong></a>
                 led by Mireille Bossy.</li>
-            <li>ANID Fondecyt Regular Nº13220168: <strong>"Propagation of chaos for mean-field interacting particle systems in mathematical physics and mathematical biology"</strong> 
+            <li>MathAmSud project Nº240054: <a href="https://project.inria.fr/cha2man/">  <strong>Cha2man: Stochasticity & Chaos in Multiscale Phenomena </strong> </a>
+                led by Mireille Bossy.</li>
+            <li>ANID Fondecyt Regular Nº13220168: <strong>"Propagation of chaos for mean-field interacting particle systems in mathematical physics and mathematical biology"</strong>
                 led by Joaquín Fontbona. </li>
-            <li>INRIA Associated Team: <a href="https://project.inria.fr/swam/"> <strong>"Swam: Seas, waves and Ecosystems"</strong> </a> 
+            <li>INRIA Associated Team: <a href="https://project.inria.fr/swam/"> <strong>"Swam: Seas, waves and Ecosystems"</strong> </a>
                 led by Mireille Bossy.</li>
         </ol>
 
-        <h2>Publications</h2>
+        <h2 id="publications">Publications</h2>
+        <h3>Published</h3>
         <ol reversed>
             <li> <strong>Simple repair policies and decompositions for semi-coherent systems with simultaneous failures.</strong><br>
-                Guido Lagos, Jorge Navarro, Héctor Olivero.<br> 
-                Reliability Engineering & System Safety,2026, 113525, ISSN 0951-8320. doi: <a href="https://doi.org/10.1016/j.ress.2026.113525" target="_blank">10.1016/j.ress.2026.113525</a>.<br> 
+                Guido Lagos, Jorge Navarro, Héctor Olivero.<br>
+                Reliability Engineering & System Safety,2026, 113525, ISSN 0951-8320. doi: <a href="https://doi.org/10.1016/j.ress.2026.113525" target="_blank">10.1016/j.ress.2026.113525</a>.<br>
                 Also available in <a href="https://arxiv.org/abs/2601.08786" target="_blank">arXiv</a>.
-                
+
             </li>
-            
+
             <li><strong>Wright--Fisher kernels: from linear to non-linear dynamics, ergodicity and McKean--Vlasov scaling limits.</strong><br>
-                Cordero, Fernando; Jorquera, Christian; Olivero, Héctor; Videla, Leonardo.<br> 
+                Cordero, Fernando; Jorquera, Christian; Olivero, Héctor; Videla, Leonardo.<br>
                 Electronic Journal of Probability 2026, Vol. 31, paper no. 58, 1-49.
-                doi: <a href="https://doi.org/10.1214/26-EJP1511" target="_blank">10.1214/26-EJP1511</a>.<br> 
+                doi: <a href="https://doi.org/10.1214/26-EJP1511" target="_blank">10.1214/26-EJP1511</a>.<br>
                 Also available in  <a href="https://arxiv.org/abs/2410.13107" target="_blank">arXiv</a>.
             </li>
-                
+
             <li><strong>A hypothesis test for the domain of attraction of a random variable.</strong><br>
                 Olivero, Héctor; Talay Denis.<br>
-                ESAIM: PS, 28 (2024) 292-328. 
+                ESAIM: PS, 28 (2024) 292-328.
                 doi: <a href="https://doi.org/10.1051/ps/2024010" target="_blank">https://doi.org/10.1051/ps/2024010</a>. <br>
                 Available also in <a href="https://arxiv.org/abs/2210.07885" target="_blank">arXiv</a>.</li>
-                
+
             <li><strong>Synchronization of stochastic mean field networks of Hodgkin-Huxley neurons with noisy channels.</strong><br>
                 Bossy, Mireille; Fontbona, Joaquín; Olivero, Héctor.<br>
-                Journal of Mathematical Biology, 78(6), 1771-1820. 
+                Journal of Mathematical Biology, 78(6), 1771-1820.
                 doi:<a href="https://doi.org/10.1007/s00285-019-01326-7" target="_blank">10.1007/s00285-019-01326-7</a>.<br>
                 Also available in <a href="https://arxiv.org/abs/1803.04379" target="_blank">arXiv</a>.</li>
-                    
+
             <li><strong>Strong convergence of the symmetrized Milstein scheme for some CEV-like SDEs.</strong><br>
                 Bossy, Mireille; Olivero, Héctor.<br>
-                Bernoulli 24 (2018), no. 3, 1995--2042. 
+                Bernoulli 24 (2018), no. 3, 1995--2042.
                 doi:<a href="https://doi.org/10.3150/16-BEJ918" target="_blank">10.3150/16-BEJ918</a>.<br>
                 Also available in <a href="https://arxiv.org/abs/1508.04581" target="_blank">arXiv</a>. </li>
         </ol>
 
-        <h2>Preprints</h2>
+        <h3>Submitted</h3>
         <ol reversed>
             <li><strong>Expectation-Maximization algorithm to estimate the forcing parameter of a nonlinear McKean-Vlasov diffusion.</strong><br>
                 Eduardo Gutiérrez-Turner, Kerlyns Martínez, Héctor Olivero<br>
                 Available in <a href="https://arxiv.org/abs/2607.06714" target="_blank">arXiv</a>.
             </li>
-            
+
             <li><strong>Integrating social-ecological dimensions of fisheries non-compliance in a stochastic framework.</strong><br>
-                M. Isidora Ávila-Thieme, Kerlyns Martínez, Héctor Olivero, Mauricio Tejo, Leonardo Videla, 
+                M. Isidora Ávila-Thieme, Kerlyns Martínez, Héctor Olivero, Mauricio Tejo, Leonardo Videla,
                 Sergio A. Navarrete, Pablo A. Marquet, Josh Donlan, Stefan Gelcich, Rolando Rebolledo<br>
                 Available in <a href="https://doi.org/10.64898/2026.05.05.722719 " target="_blank">biorXiv</a>.
             </li>
-            
-            
+
+
             <li><strong>Age-structured stochastic populations under dynamic harvesters' behavior: well-posedness, asymptotic stability and numerically-amenable approximations.</strong><br>
                 M. Isidora Ávila-Thieme, Kerlyns Martínez, Héctor Olivero, Mauricio Tejo, Leonardo Videla<br>
                 Available in <a href="https://arxiv.org/abs/2509.22513" target="_blank">arXiv</a>.
             </li>
-                
+
+        </ol>
+
+        <h3>Technical notes and supplementary material</h3>
+        <ol reversed>
+            <li><strong>Lagrangian stochastic model for saline density currents: working notes on Fokker–Planck derivation of the second-moment equations and identification with second-moment turbulent closures.</strong><br>
+                Mireille Bossy, Christophe Henry, Kerlyns Martínez, Héctor Olivero<br>
+                Available in <a href="https://arxiv.org/abs/2612.14028" target="_blank">arXiv</a>.
+            </li>
+
             <li><strong>Supplementary Material to ``A hypothesis test for the domain of attraction of a random variable''.</strong><br>
                 Olivero, Héctor; Talay Denis. <br>
                 Available in <a href="https://hal.science/hal-04266438/" target="_blank">HAL</a>.
             </li>
         </ol>
 
-        <h2>Students</h2>
+        <h2 id="students">Students</h2>
         <h3>Undergraduate Students:</h3>
         <ol reversed>
             <li> <em>Javier Andrades</em>, Mathematical Engineering program at the University of Valparaíso. <br>
-                Co-supervised with Karine Bertin. Expected graduation in December 2026.
+                Co-supervised with Karine Bertin. Expected graduation in July 2027.
             </li>
             <li> <em>Sebastián Contreras</em>, Mathematical Engineering program at the University of Valparaíso. <br>
                 Co-supervised with Gerardo Honorato and Eyleen Spencer. Graduated in July 2026.
@@ -255,18 +384,21 @@
             </li>
             <li> <em>Tomás Taucare</em>, Statistical Engineering program at the University of Santiago.<br>
                 Co-supervised with Andrés Iturriaga (USACH). Graduated in April 2024.
-            </li>  
+            </li>
             <li> <em>Sergio Pincheira</em>, Mathematical Engineering program at the University of Valparaíso.<br>
                 Co-supervised with Lisandro Fermín (UV). Graduated in  April 2024.
             </li>
         </ol>
-        <h3>Postgraduate Students (Doctoral):</h3>
+        <h3>Graduate Students:</h3>
         <ol reversed>
+            <li> <em>Sebastián Contreras</em>, Master's Program in Statistics at the University of Valparaíso. <br>
+                Co-supervised with Kerlyns Martinez (UdeC). Expected graduation in December 2027.
+            </li>
             <li> <em>Eduardo Gutiérrez</em>, Doctoral Program in Statistics at the University of Valparaíso. <br>
-                Co-supervised with Kerlyns Martinez (UdeC). Expected graduation in July 2026.
+                Co-supervised with Kerlyns Martinez (UdeC). Expected graduation in July 2027.
             </li>
         </ol>
-        <h2>Acknowledgements</h2>
+        <h2 id="acknowledgements">Acknowledgements</h2>
         <p>Since I started my Ph.D., several institutions and project have supported my research. To all of them, my deepest gratitude:</p>
         <ul>
             <li>Proyecto Mecesup UCH0607.</li>
@@ -278,16 +410,16 @@
             <li>NLHPC (ECM-02), Conicyt.</li>
             <li>Beca Chile de Postdoctorado en el Extranjero. (CONICYT).</li>
             <li>ANID </li>
-            <li>ANID Exploracion project 13220168:<a href="https://sites.google.com/view/anid-exploracion-13220168/inicio?authuser=0"> 
-                <strong>“Biological and Quantum Open System Dynamics: evolution, innovation and mathematical foundations”</strong> </a> 
+            <li>ANID Exploracion project 13220168:<a href="https://sites.google.com/view/anid-exploracion-13220168/inicio?authuser=0">
+                <strong>“Biological and Quantum Open System Dynamics: evolution, innovation and mathematical foundations”</strong> </a>
                 led by Rolando Rebolledo and Pablo Marquet.</li>
         </ul>
-        <a href="random.html" target="_blank"> Some random thoughts</a> (some of them in spanish). 
+        <a href="random.html" target="_blank"> Some random thoughts</a> (some of them in spanish).
         <footer class="page-footer">
             <img src="uv_logo.png" alt="Logo Universidad de Valparaíso" class="footer-logo">
             <img src="cimfav_logo.png" alt="Logo CIMFAV-UV" class="footer-logo">
         </footer>
 
-    </div>  
+    </div>
 </body>
 </html>
